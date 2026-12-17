@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <h3>Our Contacts</h3>
+    <div class="collection">
+        {% for contact in contacts %}
+        <a href="#!" class="collection-item">
+            <span class="new badge" data-badge-caption="">{{ contact.phone }}</span>
+            {{ contact.name }}
+        </a>
+        {% endfor %}
+    </div>
+{% endblock content %}

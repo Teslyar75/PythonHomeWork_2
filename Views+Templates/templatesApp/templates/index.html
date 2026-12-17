@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Templates</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .welcome{
+            color: darkgreen;
+            text-align: center;
+        }
+        .success{
+            font-weight: bold;
+            color: darkgreen;
+        }
+        .error{
+            font-weight: bold;
+            color: darkred;
+        }
+    </style>
+</head>
+<body>
+    <a href="{% url "template_text_format" %}"> Go to text-format</a>
+    <h1 class="welcome">{{welcome_text}}</h1>
+
+    {% autoescape off %}
+    {{html_tag}}
+    {% endautoescape %}
+
+    <ul>
+        <li>Integer: {{value_int}}</li>
+        <li>Float: {{value_float}}</li>
+        <li>Bool: {{value_bool}}</li>
+        <li>List: {{week}}</li>
+        <li>Dict: {{dict}}</li>
+        <li>Object: {{person}}</li>
+        <li>Random: {{random}}</li>
+    </ul>
+
+    <p>Person's name: {{person.name}}</p>
+
+    <p>List item: {{week.1}}</p>
+    <p>Dict item: {{dict.reason_phrase}}</p>
+
+    {% if value_bool %}
+        <p class="success"> Condition is true</p>
+    
+        {% else %}
+        <p class="error"> Condition is false</p>
+    {% endif %}
+
+   
+    {% if random < 0 %}
+        <p>Value less then 0</p>
+        {% elif random >= 0 and random < 5 %}
+        <p> Value greater or equal 0 and less then 5</p>
+        {% else %}
+        <p> Value greater then 5</p>
+    {% endif %}
+
+    <ul>
+        {% for item in week %}
+            <li style="color: {% cycle 'darkred' 'darkgreen' 'darkblue' %}">{{item}}</li>
+        {% endfor %}
+
+        {% for k, v in dict.items %}
+            <li>{{k}}: {{v}}</li>
+        {% endfor %}
+
+        {% for k in dict.keys %}
+            <li>{{k}}</li>
+        {% endfor %}
+         {% for v in dict.values %}
+            <li>{{v}}</li>
+        {% endfor %}
+
+        {% for item in empty_list %}
+            <li>{{item}}</li>
+            {%empty%}
+            <li class="error">List is empty</li> 
+        {% endfor %}
+
+    </ul>
+
+    <p>Person create in template<p>
+    <ul>
+        {% with name="Tom" surname="Due" age=25 %}
+        <li>{{name}}</li>
+        <li>{{surname}}</li>
+        <li>{{age}}</li>
+        {% endwith %}
+    </ul>
+
+    <p>Datetime: {% now "DATETIME_FORMAT" %}</p>
+
+    {% lorem 5 p %}
+</body>
+</html>
